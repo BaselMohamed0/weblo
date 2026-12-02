@@ -2,7 +2,7 @@ import { LanguageProvider } from "../context/LanguageContext";
 import { Providers } from "../components/ui/Providers";
 import "./globals.css";
 
-const SITE_URL = "https://weblo.solutions"; // غيّر الدومين للدومين الفعلي الخاص بك
+const SITE_URL = "https://weblo-solutions.vercel.app";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,12 +37,12 @@ export const metadata = {
     alternateLocale: ["en_US"],
     url: SITE_URL,
     siteName: "Weblo",
-    title: "Weblo | تصميم وتطوير مواقع ويب وصفحات QR Code",
+    title: "Weblo | QR Code تصميم وتطوير مواقع ويب وصفحات ",
     description:
-      "نبني مواقع ويب سريعة ومتجاوبة، باقات أعمال متكاملة، وصفحات QR Code مخصصة للبراندات والمطاعم.",
+      "مخصصة للبراندات والمطاعم QR Code نبني مواقع ويب سريعة ومتجاوبة، باقات أعمال متكاملة، وصفحات ",
     images: [
       {
-        url: "/logo3.png",
+        url: "/og-banner.png",
         width: 1200,
         height: 630,
         alt: "Weblo — Digital Web & QR Code Solutions",
@@ -51,10 +51,10 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Weblo | تصميم وتطوير مواقع ويب وصفحات QR Code",
+    title: "Weblo | QR Code تصميم وتطوير مواقع ويب وصفحات ",
     description:
-      "مواقع ويب حديثة، متاجر ذكية، وصفحات QR Code مخصصة لعلامتك التجارية مع Weblo.",
-    images: ["/logo3.png"],
+      "مخصصة للبراندات والمطاعم QR Code نبني مواقع ويب سريعة ومتجاوبة، باقات أعمال متكاملة، وصفحات ",
+    images: ["/og-banner.png"],
   },
   robots: {
     index: true,
@@ -67,9 +67,9 @@ export const metadata = {
     },
   },
   icons: {
-    icon: "/logo3.png",
-    shortcut: "/logo3.png",
-    apple: "/logo3.png",
+    icon: "/og-banner.png",
+    shortcut: "/og-banner.png",
+    apple: "/og-banner.png",
   },
 };
 
