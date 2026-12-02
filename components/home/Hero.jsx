@@ -1,8 +1,8 @@
 "use client";
 
 import { ArrowUpRight, Layers, Zap, Sparkles } from "lucide-react";
-import { useLanguage } from "../context/LanguageContext";
-import { SideReveal, PopReveal, FloatingLayer } from "./MotionPrimitives";
+import { useLanguage } from "../../context/LanguageContext";
+import { SideReveal, PopReveal, FloatingLayer } from "../ui/MotionPrimitives";
 
 export default function Hero() {
   const { t } = useLanguage();

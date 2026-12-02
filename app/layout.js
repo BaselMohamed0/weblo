@@ -1,6 +1,6 @@
 import { Plus_Jakarta_Sans, Cairo } from "next/font/google";
 import "./globals.css";
-import { Providers } from "../components/Providers";
+import { Providers } from "../components/ui/Providers";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],

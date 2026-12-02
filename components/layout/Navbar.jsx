@@ -1,10 +1,36 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sun, Moon, Globe, Menu, X, ArrowRight } from "lucide-react";
-import { useLanguage } from "../context/LanguageContext";
-import { useTheme } from "./Providers";
+import { Sun, Moon, Globe, Menu, X, ArrowRight, QrCode } from "lucide-react";
+import { FaFacebookF, FaWhatsapp, FaInstagram } from "react-icons/fa";
+import { useLanguage } from "../../context/LanguageContext";
+import { useTheme } from "../ui/Providers";
+
+const SOCIAL_LINKS = [
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61594328367380",
+    icon: FaFacebookF,
+    hoverClass:
+      "hover:border-[#1877F2]/50 hover:text-[#1877F2] dark:hover:text-[#5b9eff]",
+  },
+  {
+    name: "WhatsApp",
+    href: "https://wa.me/201125444450",
+    icon: FaWhatsapp,
+    hoverClass:
+      "hover:border-emerald-500/50 hover:text-emerald-600 dark:hover:text-emerald-400",
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/weblosolutions/",
+    icon: FaInstagram,
+    hoverClass:
+      "hover:border-pink-500/50 hover:text-pink-600 dark:hover:text-pink-400",
+  },
+];
 
 export default function Navbar() {
   const { lang, toggleLanguage, t, isRTL } = useLanguage();
@@ -27,10 +53,15 @@ export default function Navbar() {
     setTheme(currentTheme === "dark" ? "light" : "dark");
 
   const navLinks = [
-    { href: "#services", label: t.nav.services },
-    { href: "#work", label: t.nav.work },
-    { href: "#process", label: t.nav.process || t.nav.about },
-    { href: "#pricing", label: t.nav.pricing },
+    { href: "/#services", label: t.nav.services },
+    { href: "/#work", label: t.nav.work },
+    { href: "/#process", label: t.nav.process || t.nav.about },
+    { href: "/#pricing", label: t.nav.pricing },
+    {
+      href: "/qr-code",
+      label: t.nav.qrCode || (lang === "ar" ? "QR Code" : "QR Code"),
+      isQr: true,
+    },
   ];
 
   return (
@@ -42,9 +73,9 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-        {/* Frameless Brand Logo from /public/logo2.png */}
-        <a
-          href="#"
+        {/* Frameless Brand Logo */}
+        <Link
+          href="/"
           className="group flex items-center gap-2.5 text-xl sm:text-2xl font-extrabold tracking-tight shrink-0"
         >
           <img
@@ -56,23 +87,45 @@ export default function Navbar() {
             {t.brand}
             <span className="text-gradient">.</span>
           </span>
-        </a>
+        </Link>
 
         {/* Desktop Nav Links */}
         <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-700 dark:text-zinc-200">
           {navLinks.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
-              className="relative py-1 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors after:content-[''] after:absolute after:bottom-0 after:inset-x-0 after:h-0.5 after:scale-x-0 hover:after:scale-x-100 after:bg-gradient-to-r after:from-cyan-400 after:via-indigo-500 after:to-fuchsia-500 after:transition-transform after:duration-150"
+              className="relative py-1 inline-flex items-center gap-1.5 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors after:content-[''] after:absolute after:bottom-0 after:inset-x-0 after:h-0.5 after:scale-x-0 hover:after:scale-x-100 after:bg-gradient-to-r after:from-cyan-400 after:via-indigo-500 after:to-fuchsia-500 after:transition-transform after:duration-150"
             >
-              {item.label}
-            </a>
+              {item.isQr && (
+                <QrCode className="w-3.5 h-3.5 text-indigo-500 dark:text-cyan-400" />
+              )}
+              <span>{item.label}</span>
+            </Link>
           ))}
         </nav>
 
-        {/* Actions: Language + Theme + CTA */}
-        <div className="hidden md:flex items-center gap-2.5 shrink-0">
+        {/* Actions: Social Squares + Language + Theme + CTA */}
+        <div className="hidden md:flex items-center gap-2 shrink-0">
+          {/* <div className="hidden lg:flex items-center gap-1.5 me-1">
+            {SOCIAL_LINKS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.name}
+                  title={item.name}
+                  className={`w-9 h-9 rounded-xl flex items-center justify-center border border-zinc-200/90 dark:border-white/10 bg-white/75 dark:bg-zinc-900/75 text-zinc-700 dark:text-zinc-200 backdrop-blur-md transition-all hover:-translate-y-0.5 ${item.hoverClass}`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                </a>
+              );
+            })}
+          </div> */}
+
           <button
             type="button"
             onClick={toggleLanguage}
@@ -98,15 +151,15 @@ export default function Navbar() {
             </button>
           )}
 
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 hover:brightness-110 shadow-lg shadow-purple-600/25 transition-all"
           >
             <span>{t.nav.cta}</span>
             <ArrowRight
               className={`w-3.5 h-3.5 ${isRTL ? "rotate-180" : ""}`}
             />
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Controls */}
@@ -160,22 +213,45 @@ export default function Navbar() {
           >
             <div className="px-4 py-5 flex flex-col gap-3">
               {navLinks.map((item) => (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="py-2 text-base font-medium text-zinc-700 dark:text-zinc-200 hover:text-cyan-500 transition-colors"
+                  className="py-2 inline-flex items-center gap-2 text-base font-medium text-zinc-700 dark:text-zinc-200 hover:text-cyan-500 transition-colors"
                 >
-                  {item.label}
-                </a>
+                  {item.isQr && (
+                    <QrCode className="w-4 h-4 text-indigo-500 dark:text-cyan-400" />
+                  )}
+                  <span>{item.label}</span>
+                </Link>
               ))}
-              <a
-                href="#contact"
+
+              <div className="flex items-center gap-2.5 pt-2">
+                {SOCIAL_LINKS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.name}
+                      onClick={() => setMobileOpen(false)}
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 transition-colors ${item.hoverClass}`}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </a>
+                  );
+                })}
+              </div>
+
+              <Link
+                href="/#contact"
                 onClick={() => setMobileOpen(false)}
                 className="mt-2 py-3 px-4 rounded-xl text-center font-bold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 shadow-lg shadow-purple-600/25"
               >
                 {t.nav.cta}
-              </a>
+              </Link>
             </div>
           </motion.div>
         )}

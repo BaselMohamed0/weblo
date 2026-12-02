@@ -1,7 +1,7 @@
 "use client";
 
 import { ThemeProvider, useTheme as useNextTheme } from "next-themes";
-import { LanguageProvider } from "../context/LanguageContext";
+import { LanguageProvider } from "../../context/LanguageContext";
 
 export function Providers({ children }) {
   return (

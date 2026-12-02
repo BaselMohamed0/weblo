@@ -1,13 +1,13 @@
-import Navbar from "../components/Navbar";
-import Hero from "../components/Hero";
-import TechMarquee from "../components/TechMarquee";
-import Services from "../components/Services";
-import Portfolio from "../components/Portfolio";
-import BentoFeatures from "../components/BentoFeatures";
-import Process from "../components/Process";
-import Pricing from "../components/Pricing";
-import Contact from "../components/Contact";
-import Footer from "../components/Footer";
+import Navbar from "../components/layout/Navbar";
+import Hero from "../components/home/Hero";
+import TechMarquee from "../components/ui/TechMarquee";
+import Services from "../components/home/Services";
+import Portfolio from "../components/home/Portfolio";
+import BentoFeatures from "../components/home/BentoFeatures";
+import Process from "../components/home/Process";
+import Pricing from "../components/home/Pricing";
+import Contact from "../components/home/Contact";
+import Footer from "../components/layout/Footer";
 
 export default function HomePage() {
   return (

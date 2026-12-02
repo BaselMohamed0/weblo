@@ -1,8 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect } from "react";
-import { translations } from "../data/translations"; // عدّل المسار حسب مكان ملف الترجمة عندك
-
+import { translations } from "../data/translations";
 const LanguageContext = createContext({
   lang: "en",
   isRTL: false,
