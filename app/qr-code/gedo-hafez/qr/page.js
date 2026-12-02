@@ -25,6 +25,7 @@ export default function GedoHafezQrPage() {
   const [showBg, setShowBg] = useState(true);
 
   useEffect(() => {
+    let active = true;
     const fullUrl = `${window.location.origin}/gedo-hafez`;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setTargetUrl(fullUrl);
@@ -38,8 +39,14 @@ export default function GedoHafezQrPage() {
         light: "#FEF9E7",
       },
     })
-      .then((url) => setQrDataUrl(url))
+      .then((url) => {
+        if (active) setQrDataUrl(url);
+      })
       .catch((err) => console.error(err));
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleDownload = () => {
@@ -122,6 +129,7 @@ export default function GedoHafezQrPage() {
 
           <div className="w-60 h-60 rounded-2xl bg-[#FEF9E7] border-2 border-[#B91C1C]/30 p-2.5 flex items-center justify-center shadow-inner">
             {qrDataUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={qrDataUrl}
                 alt="QR Code سندوتش جدو حافظ"
@@ -134,12 +142,14 @@ export default function GedoHafezQrPage() {
             )}
           </div>
 
-          {/* <p
-            dir="ltr"
-            className="w-full text-center text-xs font-bold text-[#1E3A8A] bg-[#FACC15]/35 border border-[#B91C1C]/20 px-3 py-2 rounded-xl break-all"
-          >
-            {targetUrl}
-          </p> */}
+          {false && (
+            <p
+              dir="ltr"
+              className="w-full text-center text-xs font-bold text-[#1E3A8A] bg-[#FACC15]/35 border border-[#B91C1C]/20 px-3 py-2 rounded-xl break-all"
+            >
+              {targetUrl}
+            </p>
+          )}
 
           <motion.button
             type="button"

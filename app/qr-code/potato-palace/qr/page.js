@@ -25,6 +25,7 @@ export default function PotatoPalaceQrPage() {
   const [showBg, setShowBg] = useState(true);
 
   useEffect(() => {
+    let active = true;
     const fullUrl = `${window.location.origin}/potato-palace`;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setTargetUrl(fullUrl);
@@ -32,13 +33,20 @@ export default function PotatoPalaceQrPage() {
     QRCode.toDataURL(fullUrl, {
       width: 600,
       margin: 2,
+      errorCorrectionLevel: "H",
       color: {
         dark: "#2B0404",
         light: "#FAF8F2",
       },
     })
-      .then((url) => setQrDataUrl(url))
+      .then((url) => {
+        if (active) setQrDataUrl(url);
+      })
       .catch((err) => console.error(err));
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleDownload = () => {
@@ -60,6 +68,7 @@ export default function PotatoPalaceQrPage() {
     >
       {/* صورة الخلفية bg.png + طبقة تظليل لوضوح الكارت */}
       {showBg && (
+        // eslint-disable-next-line @next/next/no-img-element
         <img
           src="/brands/potato-palace/bg.png"
           alt=""
@@ -147,12 +156,14 @@ export default function PotatoPalaceQrPage() {
             )}
           </div>
 
-          {/* <p
-            dir="ltr"
-            className="w-full text-center text-xs font-bold text-[#6E0707] bg-[#8B0000]/10 px-3 py-2 rounded-xl break-all"
-          >
-            {targetUrl}
-          </p> */}
+          {false && (
+            <p
+              dir="ltr"
+              className="w-full text-center text-xs font-bold text-[#6E0707] bg-[#8B0000]/10 px-3 py-2 rounded-xl break-all"
+            >
+              {targetUrl}
+            </p>
+          )}
 
           <motion.button
             type="button"
