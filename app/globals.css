@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* تفعيل الدارك مود بالـ class مع next-themes */
+@custom-variant dark (&:where(.dark, .dark *));
+/* ربط الخطوط الإنجليزي والعربي */
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* تأثيرات الـ 3D والزجاج الفخم */
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .glass-card {
+    @apply bg-white/75 dark:bg-zinc-900/60 backdrop-blur-xl border border-zinc-200/80 dark:border-white/10 shadow-xl shadow-black/5 dark:shadow-indigo-500/5;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
