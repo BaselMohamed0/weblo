@@ -17,14 +17,14 @@ export default function Hero() {
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-6 items-center">
           {/* Start Column: Copy & CTAs */}
           <div className="lg:col-span-5 space-y-6">
-            <PopReveal>
+            <PopReveal duration={0.85} delay={0.1}>
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold glass-card text-indigo-600 dark:text-cyan-300">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{t.hero.badge}</span>
               </div>
             </PopReveal>
 
-            <SideReveal from="start" distance={40} delay={0.08}>
+            <SideReveal from="start" distance={44} duration={1.05} delay={0.25}>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
                 {t.hero.titleStart}{" "}
                 <span className="text-gradient block sm:inline">
@@ -33,14 +33,14 @@ export default function Hero() {
               </h1>
             </SideReveal>
 
-            <SideReveal from="start" distance={32} delay={0.16}>
+            <SideReveal from="start" distance={36} duration={1.1} delay={0.48}>
               <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 max-w-2xl leading-relaxed">
                 {t.hero.subtitle}
               </p>
             </SideReveal>
 
             {/* CTA Buttons */}
-            <PopReveal delay={0.24}>
+            <PopReveal duration={0.95} delay={0.72}>
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
                   href="#contact"
@@ -61,7 +61,7 @@ export default function Hero() {
 
             {/* Quick Stats */}
             <div className="grid grid-cols-2 gap-4 pt-4 max-w-md">
-              <PopReveal delay={0.3}>
+              <PopReveal duration={0.9} delay={0.95}>
                 <div className="glass-card rounded-2xl p-4">
                   <div className="text-2xl sm:text-3xl font-extrabold text-gradient">
                     {t.hero.stat1Value}
@@ -72,7 +72,7 @@ export default function Hero() {
                 </div>
               </PopReveal>
 
-              <PopReveal delay={0.36}>
+              <PopReveal duration={0.9} delay={1.15}>
                 <div className="glass-card rounded-2xl p-4">
                   <div className="text-2xl sm:text-3xl font-extrabold text-gradient">
                     {t.hero.stat2Value}
@@ -89,9 +89,9 @@ export default function Hero() {
           <div className="lg:col-span-7 relative">
             {/* Floating Badge 1 */}
             {/* <FloatingLayer
-              amplitude={10}
-              rotateDeg={5}
-              duration={4.8}
+              amplitude={12}
+              rotateDeg={6}
+              duration={7.5}
               className="hidden sm:block absolute top-2 start-2 z-20"
             >
               <div className="glass-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5">
@@ -109,10 +109,10 @@ export default function Hero() {
 
             {/* Floating Badge 2 */}
             {/* <FloatingLayer
-              amplitude={12}
+              amplitude={14}
               rotateDeg={-6}
-              duration={5.6}
-              delay={0.8}
+              duration={8.5}
+              delay={1.2}
               className="hidden sm:block absolute bottom-4 end-2 z-20"
             >
               <div className="glass-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5">
@@ -129,7 +129,7 @@ export default function Hero() {
             </FloatingLayer> */}
 
             {/* Large Frameless Image */}
-            <SideReveal from="end" distance={40} delay={0.14}>
+            <SideReveal from="end" distance={48} duration={1.2} delay={0.35}>
               <div className="relative">
                 <div className="pointer-events-none absolute -inset-4 rounded-full bg-gradient-to-tr from-indigo-600/20 via-purple-600/15 to-cyan-400/20 blur-3xl" />
 

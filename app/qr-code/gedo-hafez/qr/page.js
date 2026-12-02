@@ -165,7 +165,7 @@ export default function GedoHafezQrPage() {
           </motion.button>
 
           <Link
-            href="/gedo-hafez"
+            href="/qr-code/gedo-hafez"
             className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#1E3A8A] hover:underline pt-1"
           >
             <span>معاينة صفحة البراند</span>

@@ -179,7 +179,7 @@ export default function PotatoPalaceQrPage() {
           </motion.button>
 
           <Link
-            href="/potato-palace"
+            href="/qr-code/potato-palace"
             className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#8B0000] hover:underline pt-1"
           >
             <span>معاينة صفحة البراند</span>

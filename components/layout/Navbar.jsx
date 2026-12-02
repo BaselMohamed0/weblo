@@ -76,15 +76,16 @@ export default function Navbar() {
         {/* Frameless Brand Logo */}
         <Link
           href="/"
-          className="group flex items-center gap-2.5 text-xl sm:text-2xl font-extrabold tracking-tight shrink-0"
+          dir="ltr"
+          className="group inline-flex items-center gap-2.5 text-xl sm:text-2xl font-extrabold tracking-tight shrink-0 [unicode-bidi:isolate]"
         >
           <img
             src="/logo3.png"
             alt={t.brand || "Weblo"}
             className="h-8 sm:h-9 w-auto object-contain select-none block group-hover:scale-105 transition-transform duration-150"
           />
-          <span className="lowercase text-zinc-900 dark:text-white">
-            {t.brand}
+          <span className="inline-flex items-baseline lowercase text-zinc-900 dark:text-white">
+            <span>{t.brand}</span>
             <span className="text-gradient">.</span>
           </span>
         </Link>
